@@ -37,5 +37,6 @@ seed 固定 20261224，結果寫入 `code/results_t1-t4.json`、`code/results_t5
 
 - 主張清單擷取自林湧森公開部落格 quakeforecast.blogspot.com，**只放主張標題、日期與原文連結，不轉載全文**；原文版權屬作者。
 - 地震目錄：USGS FDSN 公開資料（2015–2026 全球 M≥4＋台灣 M≥2）。**全球目錄檔（usgs_global_m4_2015_2026.csv.gz）因推送通道限制未附在本 repo**，請自行下載後放回 `data/` 即可重跑：USGS FDSN Event Service（https://earthquake.usgs.gov/fdsnws/event/1/），查詢條件 starttime=2015-01-01、endtime=2026-12-31、minmagnitude=4、format=csv。台灣目錄（M≥2）已附於 `data/usgs_taiwan_m2_2015_2026.csv`。
+- `data/settlement_2017-2020.csv` 因推送通道單檔上限拆為 `settlement_2017-2020_part1~3.csv`（各帶表頭）；重跑前合併：`head -1 data/settlement_2017-2020_part1.csv > data/settlement_2017-2020.csv && tail -n +2 -q data/settlement_2017-2020_part*.csv >> data/settlement_2017-2020.csv`。
 - 結算規則：主張窗內、宣稱地區框聯集內、規模達門檻即命中（strict 口徑）；基準率逐筆以地區歷史年率計算，詳見 `debate/`。
 - 本 repo 為學術驗證用途，不發布地震預測。
